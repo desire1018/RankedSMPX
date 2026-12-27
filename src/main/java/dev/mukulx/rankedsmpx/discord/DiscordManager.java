@@ -237,6 +237,11 @@ public class DiscordManager {
       guild.upsertCommand(SetChannelCommand.getCommandData()).queue();
     }
 
+    if (config.getBoolean("commands.ranks", true)) {
+      jda.addEventListener(new RanksListCommand(plugin));
+      guild.upsertCommand(RanksListCommand.getCommandData()).queue();
+    }
+
     if (config.getBoolean("commands.rank", true)) {
       RankCommand rankCommand = new RankCommand(plugin, this);
       jda.addEventListener(rankCommand);
